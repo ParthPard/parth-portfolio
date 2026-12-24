@@ -92,10 +92,7 @@ const HeroSection = () => {
             </div>
             <div className="mt-8 flex flex-col gap-3 w-fit">
               <Link
-                href={
-                  "https://drive.google.com/file/d/1MTSsUA8V7Po2AsNXT8kZ5sLOpzC8l7qm/view?usp=sharing"
-                }
-                target="_blank"
+                href="/resume"
                 className="flex-1"
               >
                 <Box animate={!isLoading} delay={2}>

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" fill="none">
+  <defs>
+    <linearGradient id="pg-bg" x1="0" y1="0" x2="1200" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070b14"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="pg-glow" x1="200" y1="100" x2="950" y2="700" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.08"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#pg-bg)"/>
+  <rect width="1200" height="800" fill="url(#pg-glow)"/>
+  <!-- App Window -->
+  <rect x="48" y="42" width="1104" height="716" rx="18" fill="#0b1220" stroke="#1e293b" stroke-width="2"/>
+  <rect x="48" y="42" width="1104" height="52" rx="18" fill="#0f172a"/>
+  <rect x="48" y="76" width="1104" height="18" fill="#0f172a"/>
+  <line x1="48" y1="94" x2="1152" y2="94" stroke="#1e293b" stroke-width="1.5"/>
+  <circle cx="82" cy="68" r="7" fill="#ef4444"/>
+  <circle cx="106" cy="68" r="7" fill="#f59e0b"/>
+  <circle cx="130" cy="68" r="7" fill="#22c55e"/>
+  <rect x="380" y="54" width="440" height="28" rx="8" fill="#1e293b"/>
+  <text x="600" y="73" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" text-anchor="middle">phishguard.soc / threat-monitor</text>
+
+  <!-- Sidebar -->
+  <rect x="68" y="114" width="210" height="624" rx="12" fill="#0f172a" stroke="#1e293b"/>
+  <text x="90" y="152" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="18" font-weight="700">PhishGuard</text>
+  <text x="90" y="172" fill="#64748b" font-family="ui-monospace, monospace" font-size="11">SOC THREAT ENGINE</text>
+  <rect x="84" y="198" width="178" height="38" rx="8" fill="#ef4444" fill-opacity="0.16" stroke="#ef4444" stroke-opacity="0.4"/>
+  <text x="102" y="222" fill="#fca5a5" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Live URL Scanner</text>
+  <text x="102" y="264" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">XGBoost Classifier</text>
+  <text x="102" y="302" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">VirusTotal API</text>
+  <text x="102" y="340" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">WHOIS Forensics</text>
+  <text x="102" y="378" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">IoC Scan History</text>
+
+  <rect x="84" y="616" width="178" height="104" rx="10" fill="#090f1b" stroke="#1e293b"/>
+  <text x="100" y="644" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11" font-weight="700">ARCHITECTURE</text>
+  <text x="100" y="668" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="12">Chrome Ext Sensor</text>
+  <text x="100" y="688" fill="#64748b" font-family="ui-monospace, monospace" font-size="11">→ FastAPI Orchestrator</text>
+  <text x="100" y="706" fill="#64748b" font-family="ui-monospace, monospace" font-size="11">→ 4-Layer Heuristics</text>
+
+  <!-- KPI Row -->
+  <rect x="298" y="114" width="200" height="104" rx="12" fill="#0f172a" stroke="#1e293b"/>
+  <text x="318" y="144" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">ZERO-DAY SCORE</text>
+  <text x="318" y="186" fill="#f87171" font-family="system-ui, sans-serif" font-size="34" font-weight="700">0.94</text>
+  <text x="404" y="184" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="12">HIGH RISK</text>
+
+  <rect x="514" y="114" width="200" height="104" rx="12" fill="#0f172a" stroke="#1e293b"/>
+  <text x="534" y="144" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">TRAINING CORPUS</text>
+  <text x="534" y="186" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="30" font-weight="700">1M+</text>
+  <text x="610" y="184" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">PhishTank+Tranco</text>
+
+  <rect x="730" y="114" width="200" height="104" rx="12" fill="#0f172a" stroke="#1e293b"/>
+  <text x="750" y="144" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">HEURISTIC ENGINE</text>
+  <text x="750" y="186" fill="#a78bfa" font-family="system-ui, sans-serif" font-size="30" font-weight="700">4-Layer</text>
+  <text x="862" y="184" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">VT + WHOIS</text>
+
+  <rect x="946" y="114" width="186" height="104" rx="12" fill="#0f172a" stroke="#1e293b"/>
+  <text x="966" y="144" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">DETECTOR</text>
+  <text x="966" y="186" fill="#34d399" font-family="system-ui, sans-serif" font-size="26" font-weight="700">XGBoost</text>
+  <text x="966" y="204" fill="#64748b" font-family="ui-monospace, monospace" font-size="11">Lexical Anomalies</text>
+
+  <!-- Main IoC Table -->
+  <rect x="298" y="238" width="520" height="310" rx="12" fill="#0f172a" stroke="#1e293b"/>
+  <text x="320" y="272" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="16" font-weight="600">Recent IoC &amp; URL Forensics</text>
+  <line x1="320" y1="290" x2="796" y2="290" stroke="#1e293b"/>
+
+  <rect x="320" y="308" width="476" height="58" rx="8" fill="#131c31"/>
+  <text x="336" y="334" fill="#f1f5f9" font-family="ui-monospace, monospace" font-size="13">https://verify-sso-auth-login[.]tk</text>
+  <text x="336" y="354" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">Domain age: 2d · Entropy: 4.31 · VirusTotal: 14/90</text>
+  <rect x="698" y="322" width="82" height="26" rx="13" fill="#ef4444" fill-opacity="0.2" stroke="#ef4444"/>
+  <text x="739" y="339" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">PHISHING</text>
+
+  <rect x="320" y="378" width="476" height="58" rx="8" fill="#131c31"/>
+  <text x="336" y="404" fill="#f1f5f9" font-family="ui-monospace, monospace" font-size="13">https://secure-wallet-sync[.]xyz</text>
+  <text x="336" y="424" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">Punycode mismatch · Newly registered WHOIS</text>
+  <rect x="698" y="392" width="82" height="26" rx="13" fill="#f59e0b" fill-opacity="0.2" stroke="#f59e0b"/>
+  <text x="739" y="409" fill="#fcd34d" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">SUSPECT</text>
+
+  <rect x="320" y="448" width="476" height="58" rx="8" fill="#131c31"/>
+  <text x="336" y="474" fill="#f1f5f9" font-family="ui-monospace, monospace" font-size="13">https://iitg.ac.in/academics</text>
+  <text x="336" y="494" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">Tranco Top 1M verified · Valid TLS chain</text>
+  <rect x="698" y="462" width="82" height="26" rx="13" fill="#22c55e" fill-opacity="0.2" stroke="#22c55e"/>
+  <text x="739" y="479" fill="#86efac" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">BENIGN</text>
+
+  <!-- Right Feature Importance -->
+  <rect x="836" y="238" width="296" height="310" rx="12" fill="#0f172a" stroke="#1e293b"/>
+  <text x="858" y="272" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="16" font-weight="600">Lexical &amp; WHOIS Signals</text>
+  <text x="858" y="316" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="12">URL Entropy</text>
+  <rect x="858" y="328" width="250" height="12" rx="6" fill="#1e293b"/>
+  <rect x="858" y="328" width="215" height="12" rx="6" fill="#ef4444"/>
+
+  <text x="858" y="370" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="12">WHOIS Domain Age</text>
+  <rect x="858" y="382" width="250" height="12" rx="6" fill="#1e293b"/>
+  <rect x="858" y="382" width="184" height="12" rx="6" fill="#f59e0b"/>
+
+  <text x="858" y="424" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="12">VirusTotal Vendors</text>
+  <rect x="858" y="436" width="250" height="12" rx="6" fill="#1e293b"/>
+  <rect x="858" y="436" width="162" height="12" rx="6" fill="#38bdf8"/>
+
+  <text x="858" y="478" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="12">Subdomain Depth</text>
+  <rect x="858" y="490" width="250" height="12" rx="6" fill="#1e293b"/>
+  <rect x="858" y="490" width="128" height="12" rx="6" fill="#a78bfa"/>
+
+  <!-- Bottom Timeline Chart -->
+  <rect x="298" y="566" width="834" height="172" rx="12" fill="#0f172a" stroke="#1e293b"/>
+  <text x="320" y="598" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="15" font-weight="600">Real-Time Threat Telemetry Stream</text>
+  <polyline points="324,704 410,680 490,692 570,640 650,656 730,618 810,646 890,624 970,664 1050,612 1106,628" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="324,712 410,702 490,710 570,684 650,694 730,668 810,686 890,660 970,690 1050,652 1106,668" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"/>
+</svg>

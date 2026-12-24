@@ -2,6 +2,9 @@
 const nextConfig = {
   reactStrictMode: true,
   cacheComponents: true,
+  images: {
+    dangerouslyAllowSVG: true,
+  },
   async headers() {
     return [
       {
@@ -21,12 +24,16 @@ const nextConfig = {
           { key: "Cache-Control", value: "public, max-age=3600, must-revalidate" },
         ],
       },
-      {
-        source: "/_next/static/(.*)",
-        headers: [
-          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
-        ],
-      },
+      ...(process.env.NODE_ENV === "production"
+        ? [
+            {
+              source: "/_next/static/(.*)",
+              headers: [
+                { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+              ],
+            },
+          ]
+        : []),
     ];
   },
 };

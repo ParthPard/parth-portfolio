@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" fill="none">
+  <defs>
+    <linearGradient id="cq-bg" x1="0" y1="0" x2="1200" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090714"/>
+      <stop offset="100%" stop-color="#14102b"/>
+    </linearGradient>
+    <linearGradient id="cq-glow" x1="100" y1="80" x2="1100" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#ec4899" stop-opacity="0.10"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#cq-bg)"/>
+  <rect width="1200" height="800" fill="url(#cq-glow)"/>
+
+  <rect x="48" y="42" width="1104" height="716" rx="18" fill="#0f0c20" stroke="#2e2652" stroke-width="2"/>
+  <rect x="48" y="42" width="1104" height="52" rx="18" fill="#161130"/>
+  <rect x="48" y="76" width="1104" height="18" fill="#161130"/>
+  <line x1="48" y1="94" x2="1152" y2="94" stroke="#2e2652" stroke-width="1.5"/>
+  <circle cx="82" cy="68" r="7" fill="#ef4444"/>
+  <circle cx="106" cy="68" r="7" fill="#f59e0b"/>
+  <circle cx="130" cy="68" r="7" fill="#22c55e"/>
+  <rect x="360" y="54" width="480" height="28" rx="8" fill="#231c46"/>
+  <text x="600" y="73" fill="#c4b5fd" font-family="ui-monospace, monospace" font-size="13" text-anchor="middle">cineiq.ml / explainable-recommender</text>
+
+  <!-- Header pills -->
+  <text x="76" y="144" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="24" font-weight="700">CINEIQ — Explainable Movie Recommendations</text>
+  <rect x="76" y="164" width="176" height="32" rx="16" fill="#8b5cf6" fill-opacity="0.2" stroke="#8b5cf6"/>
+  <text x="164" y="185" fill="#ddd6fe" font-family="ui-monospace, monospace" font-size="12" text-anchor="middle">3-Model Hybrid Ensemble</text>
+  <rect x="266" y="164" width="166" height="32" rx="16" fill="#ec4899" fill-opacity="0.2" stroke="#ec4899"/>
+  <text x="349" y="185" fill="#fbcfe8" font-family="ui-monospace, monospace" font-size="12" text-anchor="middle">VADER ±15% Re-Rank</text>
+  <rect x="446" y="164" width="146" height="32" rx="16" fill="#22c55e" fill-opacity="0.2" stroke="#22c55e"/>
+  <text x="519" y="185" fill="#bbf7d0" font-family="ui-monospace, monospace" font-size="12" text-anchor="middle">&lt;100ms FastAPI</text>
+  <rect x="606" y="164" width="162" height="32" rx="16" fill="#38bdf8" fill-opacity="0.2" stroke="#38bdf8"/>
+  <text x="687" y="185" fill="#bae6fd" font-family="ui-monospace, monospace" font-size="12" text-anchor="middle">LIME + MLflow + pytest</text>
+
+  <!-- Left Ranked Recommendations -->
+  <rect x="76" y="218" width="590" height="508" rx="14" fill="#161130" stroke="#2e2652"/>
+  <text x="102" y="254" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="17" font-weight="600">Top Personalized Picks (MovieLens 100K)</text>
+
+  <rect x="100" y="276" width="542" height="124" rx="12" fill="#1e1840" stroke="#4c3d8f"/>
+  <rect x="116" y="292" width="68" height="92" rx="8" fill="#8b5cf6" fill-opacity="0.35"/>
+  <text x="150" y="346" fill="#ede9fe" font-family="ui-monospace, monospace" font-size="20" font-weight="700" text-anchor="middle">#1</text>
+  <text x="202" y="318" fill="#ffffff" font-family="system-ui, sans-serif" font-size="18" font-weight="700">Inception (2010)</text>
+  <text x="202" y="342" fill="#a5b4fc" font-family="ui-monospace, monospace" font-size="12">Sci-Fi · Thriller · Hybrid Score: 0.964</text>
+  <text x="202" y="368" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="13">Reason: High collaborative fit + +13.4% positive VADER sentiment</text>
+  <rect x="540" y="296" width="84" height="28" rx="14" fill="#22c55e" fill-opacity="0.22"/>
+  <text x="582" y="315" fill="#86efac" font-family="ui-monospace, monospace" font-size="12" text-anchor="middle">96.4%</text>
+
+  <rect x="100" y="416" width="542" height="124" rx="12" fill="#1e1840" stroke="#2e2652"/>
+  <rect x="116" y="432" width="68" height="92" rx="8" fill="#ec4899" fill-opacity="0.28"/>
+  <text x="150" y="486" fill="#fce7f3" font-family="ui-monospace, monospace" font-size="20" font-weight="700" text-anchor="middle">#2</text>
+  <text x="202" y="458" fill="#ffffff" font-family="system-ui, sans-serif" font-size="18" font-weight="700">Interstellar (2014)</text>
+  <text x="202" y="482" fill="#a5b4fc" font-family="ui-monospace, monospace" font-size="12">Adventure · Drama · Hybrid Score: 0.931</text>
+  <text x="202" y="508" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="13">Reason: Shared director graph + strong sentiment consensus</text>
+  <rect x="540" y="436" width="84" height="28" rx="14" fill="#38bdf8" fill-opacity="0.22"/>
+  <text x="582" y="455" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="12" text-anchor="middle">93.1%</text>
+
+  <rect x="100" y="556" width="542" height="124" rx="12" fill="#1e1840" stroke="#2e2652"/>
+  <rect x="116" y="572" width="68" height="92" rx="8" fill="#38bdf8" fill-opacity="0.25"/>
+  <text x="150" y="626" fill="#e0f2fe" font-family="ui-monospace, monospace" font-size="20" font-weight="700" text-anchor="middle">#3</text>
+  <text x="202" y="598" fill="#ffffff" font-family="system-ui, sans-serif" font-size="18" font-weight="700">Arrival (2016)</text>
+  <text x="202" y="622" fill="#a5b4fc" font-family="ui-monospace, monospace" font-size="12">Mystery · Sci-Fi · Hybrid Score: 0.897</text>
+  <text x="202" y="648" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="13">Reason: TF-IDF plot similarity + rule-based genre alignment</text>
+  <rect x="540" y="576" width="84" height="28" rx="14" fill="#a78bfa" fill-opacity="0.22"/>
+  <text x="582" y="595" fill="#ddd6fe" font-family="ui-monospace, monospace" font-size="12" text-anchor="middle">89.7%</text>
+
+  <!-- Right LIME Explainability Panel -->
+  <rect x="688" y="218" width="436" height="508" rx="14" fill="#161130" stroke="#2e2652"/>
+  <text x="714" y="254" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="17" font-weight="600">LIME Feature Attributions</text>
+  <text x="714" y="276" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="12">Streamlit Model Stats · Per-Prediction Weights</text>
+
+  <text x="714" y="328" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="13">SVD Collaborative Latent Fit (+0.42)</text>
+  <rect x="714" y="340" width="380" height="14" rx="7" fill="#231c46"/>
+  <rect x="714" y="340" width="330" height="14" rx="7" fill="#8b5cf6"/>
+
+  <text x="714" y="392" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="13">Content Genre &amp; Tag Cosine (+0.29)</text>
+  <rect x="714" y="404" width="380" height="14" rx="7" fill="#231c46"/>
+  <rect x="714" y="404" width="246" height="14" rx="7" fill="#38bdf8"/>
+
+  <text x="714" y="456" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="13">VADER Sentiment Re-Ranker (+0.14)</text>
+  <rect x="714" y="468" width="380" height="14" rx="7" fill="#231c46"/>
+  <rect x="714" y="468" width="168" height="14" rx="7" fill="#ec4899"/>
+
+  <text x="714" y="520" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="13">Popularity Bias Penalty (-0.06)</text>
+  <rect x="714" y="532" width="380" height="14" rx="7" fill="#231c46"/>
+  <rect x="714" y="532" width="84" height="14" rx="7" fill="#f59e0b"/>
+
+  <rect x="714" y="582" width="380" height="118" rx="12" fill="#1e1840" stroke="#2e2652"/>
+  <text x="734" y="614" fill="#c4b5fd" font-family="ui-monospace, monospace" font-size="12" font-weight="700">MLFLOW TRACKED RUN</text>
+  <text x="734" y="642" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="14">p95 Latency: 68 ms   |   RMSE: 0.871</text>
+  <text x="734" y="668" fill="#86efac" font-family="ui-monospace, monospace" font-size="13">✓ pytest suite passing · Sub-ms VADER</text>
+</svg>

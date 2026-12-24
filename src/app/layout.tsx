@@ -70,7 +70,6 @@ const personJsonLd = {
     config.social.github,
     config.social.linkedin,
     config.social.twitter,
-    config.social.instagram,
   ],
 };
 
@@ -90,7 +89,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <link rel="me" href={config.portfoliosHere} />
+        <link rel="me" href={config.social.github} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}

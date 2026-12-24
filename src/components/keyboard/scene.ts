@@ -195,8 +195,83 @@ export function createKeyboardScene(skills: readonly KeyboardSkill[], columns = 
     pointerTargets: keys.map((k) => k.nodeId) };
 }
 
-export const resolveKeyboardAsset = async (asset: ChibiDocument["assets"][string]): Promise<string> =>
-  asset.name === "keycaps.glb" ? KEYBOARD_MODEL_URL : asset.name;
+const TEXTURE_RASTER_SIZE = 512;
+const resolvedTextureCache = new Map<string, Promise<string>>();
+
+export const resolveKeyboardAsset = async (asset: ChibiDocument["assets"][string]): Promise<string> => {
+  if (asset.name === "keycaps.glb") return KEYBOARD_MODEL_URL;
+  if (asset.kind !== "texture" || asset.name.startsWith("data:") || typeof window === "undefined") {
+    return asset.name;
+  }
+  let cached = resolvedTextureCache.get(asset.name);
+  if (!cached) {
+    cached = rasterizeTextureAsset(asset.name).catch((err) => {
+      console.warn("[kb-rasterize-err]", asset.name, err);
+      return asset.name;
+    });
+    resolvedTextureCache.set(asset.name, cached);
+  }
+  return cached;
+};
+
+function ensureSvgDimensions(svgText: string): string {
+  const doc = new DOMParser().parseFromString(svgText, "image/svg+xml");
+  const svg = doc.documentElement;
+  if (svg.tagName.toLowerCase() !== "svg") return svgText;
+  const viewBox = svg.getAttribute("viewBox")?.trim().split(/[\s,]+/).map(Number);
+  const vbWidth = viewBox && viewBox.length === 4 && viewBox[2] > 0 ? viewBox[2] : TEXTURE_RASTER_SIZE;
+  const vbHeight = viewBox && viewBox.length === 4 && viewBox[3] > 0 ? viewBox[3] : TEXTURE_RASTER_SIZE;
+  const scale = TEXTURE_RASTER_SIZE / Math.max(vbWidth, vbHeight);
+  // Chromium reports 0x0 naturalWidth/naturalHeight for off-DOM SVG <img> elements
+  // that omit explicit width/height attributes, producing an empty WebGL texture.
+  svg.setAttribute("width", String(Math.max(1, Math.round(vbWidth * scale))));
+  svg.setAttribute("height", String(Math.max(1, Math.round(vbHeight * scale))));
+  return new XMLSerializer().serializeToString(svg);
+}
+
+function loadHtmlImage(src: string): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error(`Failed to load image: ${src}`));
+    img.src = src;
+  });
+}
+
+async function rasterizeTextureAsset(url: string): Promise<string> {
+  const res = await fetch(url);
+  if (!res.ok) return url;
+  const contentType = res.headers.get("content-type") ?? "";
+  const isSvg = contentType.includes("svg") || /\.svg(?:[?#]|$)/i.test(url);
+  const blob = isSvg
+    ? new Blob([ensureSvgDimensions(await res.text())], { type: "image/svg+xml" })
+    : await res.blob();
+  const objectUrl = URL.createObjectURL(blob);
+  try {
+    const img = await loadHtmlImage(objectUrl);
+    const width = img.naturalWidth || TEXTURE_RASTER_SIZE;
+    const height = img.naturalHeight || TEXTURE_RASTER_SIZE;
+    const scale = TEXTURE_RASTER_SIZE / Math.max(width, height);
+    const drawW = Math.max(1, Math.round(width * scale));
+    const drawH = Math.max(1, Math.round(height * scale));
+    const canvas = document.createElement("canvas");
+    canvas.width = TEXTURE_RASTER_SIZE;
+    canvas.height = TEXTURE_RASTER_SIZE;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return url;
+    ctx.drawImage(
+      img,
+      (TEXTURE_RASTER_SIZE - drawW) / 2,
+      (TEXTURE_RASTER_SIZE - drawH) / 2,
+      drawW,
+      drawH,
+    );
+    return canvas.toDataURL("image/png");
+  } finally {
+    URL.revokeObjectURL(objectUrl);
+  }
+}
 
 /** Rasterized by the texture loader, then rendered on a scene mesh. */
 function descriptionArtwork(text: string): string {
